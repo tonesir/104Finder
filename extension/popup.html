@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 320px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding: 15px;
+            color: #333;
+        }
+        h2 { margin-top: 0; font-size: 16px; border-bottom: 2px solid #f60; padding-bottom: 8px;}
+        .section { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500;}
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 8px;
+            background-color: #f60; /* 104 Orange */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #e55e00; }
+        button.secondary { background-color: #eee; color: #333; margin-top: 5px; }
+        button.secondary:hover { background-color: #ddd; }
+        
+        #profile-list {
+            list-style: none;
+            padding: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            border-top: 1px solid #eee;
+        }
+        .profile-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .profile-item:hover { background-color: #fafafa; }
+        .profile-name { font-weight: 500; cursor: pointer; flex-grow: 1; }
+        .profile-actions button {
+            width: auto;
+            padding: 4px 8px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .btn-delete { background-color: #ccc; }
+        .btn-delete:hover { background-color: #999; }
+        .btn-apply { background-color: #4CAF50; float: right;}
+        .btn-apply:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <h2>104 Search Recorder</h2>
+    
+    <div class="section">
+        <label>Save Current Search</label>
+        <input type="text" id="profileName" placeholder="e.g., Python Taipei Senior">
+        <button id="btnSave">Record Profile</button>
+    </div>
+
+    <div class="section">
+        <label>Saved Profiles</label>
+        <div id="status-msg" style="display:none; color: green; margin-bottom: 5px; font-size: 12px;"></div>
+        <ul id="profile-list">
+            <!-- Items injected by JS -->
+        </ul>
+        <div id="empty-msg" style="color: #999; text-align: center; font-size: 13px;">No saved profiles.</div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
